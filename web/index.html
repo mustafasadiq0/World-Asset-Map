@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>World asset map</title>
+<meta name="claude:search" content="An interactive world atlas in which every country and territory has a drawn picture of its most important asset inside its own borders, such as oil, coffee, chips, pyramids or tuna. People pan, zoom, search, filter by kind of asset and click a place to read why it was chosen. Illustrated map on a blue sea with a side panel; a resource map, picture atlas, geography explorer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Every country and territory, with a picture of its most important asset drawn inside its borders.">
+<meta name="theme-color" content="#a5d5e4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="map">
+  <canvas id="cv" tabindex="0" role="application" aria-label="World map. Arrow keys move, plus and minus zoom. Every place is also in the list."></canvas>
+  <div id="wait" role="status">Drawing the borders…</div>
+  <div id="tip"></div>
+  <div id="zoom">
+    <button id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button id="zout" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button id="zall" aria-label="Show the whole world"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3q-8 9 0 18M12 3q8 9 0 18"/></svg></button>
+  </div>
+</main>
+<aside>
+  <header id="top">
+    <h1>What every country treasures most</h1>
+    <input id="q" type="search" placeholder="Search a country or an asset" aria-label="Search a country or an asset" autocomplete="off">
+    <div id="cats" role="group" aria-label="Show one kind of asset"></div>
+  </header>
+  <button id="back" hidden>← All countries and territories</button>
+  <div id="body">
+    <div id="card" hidden></div>
+    <div id="all">
+      <div id="list"></div>
+      <p id="none" hidden>Nothing matches. Try a shorter word or another kind of asset.</p>
+      <details id="about">
+        <summary>How this map was made</summary>
+        <p>“Most important” is a judgement: the resource, industry, place or living thing that each economy or identity leans on most. Main exports were checked against the CIA World Factbook. Many countries have several good candidates.</p>
+        <p>Borders are Natural Earth 1:10m data on an Equal Earth projection, so areas compare fairly. They show who runs what on the ground, except that Crimea, the Golan Heights, East Jerusalem and Western Sahara follow the United Nations position and are striped. Dashed lines mark disputed boundaries. The map takes no side in any claim.</p>
+        <p>Where a place is too small to hold its picture, the picture sits in a circle at sea beside it, or waits until you zoom in. Up close, every one is inside its borders.</p>
+      </details>
+    </div>
+  </div>
+</aside>
+<script src="assets.js"></script>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

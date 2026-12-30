@@ -1,0 +1,17 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'io.github.mustafasadiq0.worldassetmap'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.github.mustafasadiq0.worldassetmap'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+    // The app ships the same files as the web app: one source, two targets.
+    sourceSets { main { assets.srcDirs = ['../../web'] } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}
